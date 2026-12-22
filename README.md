@@ -1,21 +1,13 @@
 # HRL Foods website
 
-Website for HRL Foods Private Limited. Draft for HRL's review.
+Website for HRL Foods Private Limited, makers of Haryana King rice.
 
-- `docs/` is the finished website: 58 pages, ready to host as it is.
-- `source/` holds the content and page builder. Edit `source/data.py` (packs, recipes, milling steps), `source/build.py` (company pages) or `source/wow.py` (interactive sections) or `source/investors.py` (investor centre), then run `python3 source/build.py` from the top folder.
+- `docs/` is the finished website.
+- `source/` holds the content and page builder. Run `python3 source/build.py` from the top folder to rebuild.
 - `source/render/` holds the scripts for the 3D rice films (Blender).
 
-## Adding an investor document
+To add an investor document, put the PDF in `docs/files/`, add its path to the matching entry in `source/investors.py` and rebuild.
 
-1. Put the PDF in `docs/files/`.
-2. In `source/investors.py`, find the document and add the file as a third value, for example `('Shareholding pattern','Every quarter, Regulation 31','files/shareholding-2026-12.pdf')`.
-3. Run the builder. "To be updated" changes to "Open".
+Field, food and shipping photographs are from Unsplash. Pack, logo and plant pictures belong to HRL.
 
-## Before the website goes public
-
-- Every page asks search engines not to list it. When HRL approves the site, remove the `robots` line in `source/build.py`, and the line there that writes `robots.txt`.
-- Capacity, land area and paddy storage come from HRL's company profile and need HRL's confirmation.
-- Field, food and shipping photographs are from Unsplash. Pack, logo and plant pictures belong to HRL.
-
-Website solely prepared by Priyansh Malik. All rights reserved. Confidential, do not share.
+Website solely prepared by Priyansh Malik. All rights reserved.
