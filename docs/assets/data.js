@@ -293,6 +293,16 @@ window.HRL={
    "cook recipe Khichdi"
   ],
   [
+   "services.html",
+   "Services",
+   "what hrl offers export packaging bulk logistics testing"
+  ],
+  [
+   "studio.html",
+   "Rice studio",
+   "play game name in rice design bag sorter"
+  ],
+  [
    "trade.html",
    "Trade and export",
    "container private label bulk import wholesale distributor"

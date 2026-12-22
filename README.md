@@ -2,8 +2,8 @@
 
 Website for HRL Foods Private Limited. Draft for HRL's review.
 
-- `docs/` is the finished website: 56 pages, ready to host as it is.
-- `source/` holds the content and page builder. Edit `source/data.py` (packs, recipes, milling steps), `source/build.py` (company pages) or `source/investors.py` (investor centre), then run `python3 source/build.py` from the top folder.
+- `docs/` is the finished website: 58 pages, ready to host as it is.
+- `source/` holds the content and page builder. Edit `source/data.py` (packs, recipes, milling steps), `source/build.py` (company pages) or `source/wow.py` (interactive sections) or `source/investors.py` (investor centre), then run `python3 source/build.py` from the top folder.
 - `source/render/` holds the scripts for the 3D rice films (Blender).
 
 ## Adding an investor document
