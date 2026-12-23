@@ -174,7 +174,17 @@ if(ef){const g=i=>$('#'+i),K=['e-type','e-name','e-org','e-phone','e-email','e-c
  ef.addEventListener('input',e=>{if(e.target.id!=='e-out')msg()});ef.addEventListener('submit',e=>e.preventDefault());g('e-copy').onclick=async()=>{try{await navigator.clipboard.writeText(g('e-out').value);toast('Copied. Paste it into an email or WhatsApp.')}catch{g('e-out').select();toast('Press Ctrl+C to copy')}};drawP();msg()}
 
 /* films play only while they are on screen */
-$$('video:not(.hero video)').forEach(v=>new IntersectionObserver(e=>{e[0].isIntersecting&&!calm?v.play().catch(()=>{}):v.pause()},{rootMargin:'100px'}).observe(v));
+$$('video:not(.hero video,.land video)').forEach(v=>new IntersectionObserver(e=>{e[0].isIntersecting&&!calm?v.play().catch(()=>{}):v.pause()},{rootMargin:'100px'}).observe(v));
+/* land film: photo first, footage fades in when it is really playing */
+const ld=$('.land');
+if(ld){const S=$$('.land .sc'),T=$$('.ltabs button:not(.lp)'),lp=$('.lp'),small=innerWidth<900||(navigator.connection&&navigator.connection.saveData);let n=0,tm,left=0,t0=0,see=true,stop=calm;const D=6500,bg=$('.land .big'),LN=['It begins in a green field.','Planted by hand, row by row.','The sun does the slow work.','Cut when the grain is ready.','Then it comes to our mill.'];
+const vid=i=>{const s=S[i];let v=s.querySelector('video');if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.onplaying=()=>v.classList.add('go');v.onerror=()=>v.remove();v.src=small?s.dataset.sd:s.dataset.hd;s.append(v)}return v};
+const run=ms=>{clearTimeout(tm);left=ms;t0=performance.now();tm=setTimeout(()=>go((n+1)%S.length),ms);vid(n).play().catch(()=>{});if(ms>3000)setTimeout(()=>{if(!stop&&see)vid((n+1)%S.length)},2500)};
+const hold=()=>{clearTimeout(tm);left=Math.max(600,left-(performance.now()-t0));S.forEach(s=>{const v=s.querySelector('video');v&&v.pause()})};
+const go=i=>{const o=S[n];n=i;bg.classList.add('sw');setTimeout(()=>{bg.textContent=LN[n];bg.classList.remove('sw')},calm?0:450);S.forEach(s=>s.classList.remove('was'));if(o!==S[i]){o.classList.add('was');setTimeout(()=>{if(S[n]!==o){o.classList.remove('was');const v=o.querySelector('video');v&&v.pause()}},1400)}S.forEach((s,k)=>s.classList.toggle('on',k===i));T.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const v=S[i].querySelector('video');if(v)v.currentTime=0;left=D;t0=performance.now();if(!stop&&see)run(D)};
+const lab=()=>{ld.classList.toggle('stop',stop||!see);lp.textContent=stop?'▶':'❚❚';lp.ariaLabel=stop?'Play film':'Pause film'};
+T.forEach((b,i)=>b.onclick=()=>go(i));lp.onclick=()=>{stop=!stop;stop?hold():run(left||D);lab()};lab();left=D;
+if(!stop)run(D);new IntersectionObserver(e=>{const k=e[0].isIntersecting;if(k===see)return;see=k;if(!stop)k?run(left||D):hold();lab()}).observe(ld)}
 /* hero film */
 const hv=$('.hero video');
 if(hv){const b=$('.pause');const lab=()=>{b.textContent=hv.paused?'▶':'❚❚';b.ariaLabel=hv.paused?'Play film':'Pause film'};b.onclick=()=>{hv.paused?hv.play():hv.pause()};hv.onplay=hv.onpause=lab;if(calm)hv.pause();lab();new IntersectionObserver(e=>{if(calm||hv.dataset.u)return;e[0].isIntersecting?hv.play().catch(()=>{}):hv.pause()}).observe(hv);b.addEventListener('click',()=>hv.dataset.u=hv.paused?'':'1')}
