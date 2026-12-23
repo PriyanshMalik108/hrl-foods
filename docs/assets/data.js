@@ -223,6 +223,111 @@ window.HRL={
  ],
  "pages": [
   [
+   "rice-quiz.html",
+   "Find your rice",
+   "quiz which rice choose help pick"
+  ],
+  [
+   "compare.html",
+   "Compare packs",
+   "side by side difference"
+  ],
+  [
+   "recipes.html",
+   "Recipes",
+   "cook dish filter vegan time cuisine"
+  ],
+  [
+   "how-to-cook-rice.html",
+   "How to cook rice",
+   "method pressure cooker rice cooker microwave absorption water ratio timer"
+  ],
+  [
+   "inside-a-grain.html",
+   "Inside a grain",
+   "anatomy husk bran germ endosperm by-products nutrition calories"
+  ],
+  [
+   "rice-words.html",
+   "Rice words",
+   "glossary meaning sella tibar fob demat"
+  ],
+  [
+   "festival-calendar.html",
+   "Festival calendar",
+   "diwali pongal eid durga puja culture"
+  ],
+  [
+   "journal.html",
+   "Journal",
+   "blog articles stories"
+  ],
+  [
+   "food-service.html",
+   "Food service and catering",
+   "horeca hotel restaurant caterer party guests quantity"
+  ],
+  [
+   "how-we-work.html",
+   "How we work",
+   "business model history milestones value chain"
+  ],
+  [
+   "gallery.html",
+   "Photos and films",
+   "media video images logo download brochure press kit"
+  ],
+  [
+   "accessibility.html",
+   "Accessibility",
+   "text size contrast screen reader"
+  ],
+  [
+   "hindi.html",
+   "हिन्दी",
+   "hindi language"
+  ],
+  [
+   "bengali.html",
+   "বাংলা",
+   "bengali language"
+  ],
+  [
+   "arabic.html",
+   "العربية",
+   "arabic language"
+  ],
+  [
+   "journal-why-rice-is-aged.html",
+   "Why good basmati waits",
+   "journal Fresh isn’t always best. Basmati gets better in the store."
+  ],
+  [
+   "journal-raw-steam-sella.html",
+   "Raw, steam or sella?",
+   "journal One paddy, four finishes. Pick by the pot, not by the price."
+  ],
+  [
+   "journal-storing-rice-safely.html",
+   "Keep it dry, cool it fast",
+   "journal How to store rice, before and after you cook it."
+  ],
+  [
+   "journal-leftover-rice.html",
+   "Yesterday’s rice, today’s lunch",
+   "journal Five things to do with a cold bowl of rice."
+  ],
+  [
+   "journal-how-to-read-a-rice-pack.html",
+   "How to read a rice pack",
+   "journal Six lines on the bag that tell you what is inside."
+  ],
+  [
+   "journal-first-container.html",
+   "Your first container of rice",
+   "journal A plain checklist for a new importer."
+  ],
+  [
    "index.html",
    "Home",
    "start rice basmati haryana king"
@@ -265,32 +370,67 @@ window.HRL={
   [
    "recipe-veg-biryani.html",
    "Vegetable biryani recipe",
-   "cook recipe Vegetable biryani"
+   "cook recipe basmati rice mixed vegetables: potato, carrot, beans, peas onions, thinly sliced thick curd biryani masala ginger-garlic paste ghee or oil warm milk with a pinch of saffron mint and coriander"
   ],
   [
    "recipe-veg-pulao.html",
    "Vegetable pulao recipe",
-   "cook recipe Vegetable pulao"
+   "cook recipe basmati rice peas and diced carrot onion, sliced bay leaf cloves cumin seeds cashews ghee hot water"
   ],
   [
    "recipe-dal-rice.html",
    "Dal rice recipe",
-   "cook recipe Dal rice"
+   "cook recipe rice toor dal tomato, chopped turmeric cumin seeds garlic cloves, sliced dried red chilli ghee"
   ],
   [
    "recipe-lemon-rice.html",
    "Lemon rice recipe",
-   "cook recipe Lemon rice"
+   "cook recipe rice, cooked and cooled lemon juice peanuts mustard seeds chana dal turmeric curry leaves green chillies, slit oil"
   ],
   [
    "recipe-jeera-rice.html",
    "Jeera rice recipe",
-   "cook recipe Jeera rice"
+   "cook recipe basmati rice cumin seeds ghee bay leaf hot water coriander, chopped"
   ],
   [
    "recipe-khichdi.html",
    "Khichdi recipe",
-   "cook recipe Khichdi"
+   "cook recipe rice split moong dal turmeric cumin seeds asafoetida grated ginger ghee water"
+  ],
+  [
+   "recipe-fried-rice.html",
+   "Vegetable fried rice recipe",
+   "cook recipe cooked rice, cold carrot, beans and capsicum, cut small spring onions, sliced garlic cloves, chopped soy sauce rice vinegar white pepper oil"
+  ],
+  [
+   "recipe-tomato-rice.html",
+   "Tomato rice recipe",
+   "cook recipe rice ripe tomatoes, chopped onion, sliced mustard seeds curry leaves ginger-garlic paste red chilli powder turmeric oil hot water"
+  ],
+  [
+   "recipe-curd-rice.html",
+   "Curd rice recipe",
+   "cook recipe rice plain curd milk mustard seeds urad dal dried red chillies curry leaves grated ginger oil"
+  ],
+  [
+   "recipe-rajma-chawal.html",
+   "Rajma chawal recipe",
+   "cook recipe rajma, soaked overnight rice onions, finely chopped tomatoes, pureed ginger-garlic paste cumin seeds coriander powder garam masala oil"
+  ],
+  [
+   "recipe-kheer.html",
+   "Rice kheer recipe",
+   "cook recipe short-grain aromatic rice full-cream milk sugar cardamom pods, crushed cashews and almonds, sliced ghee saffron"
+  ],
+  [
+   "recipe-burrito-bowl.html",
+   "Burrito bowl recipe",
+   "cook recipe long-grain rice cooked black beans or rajma onion, sliced capsicum, sliced avocado, mashed sweetcorn tomatoes, chopped lime ground cumin grated cheese oil"
+  ],
+  [
+   "recipe-tofu-bowl.html",
+   "Sesame tofu rice bowl recipe",
+   "cook recipe long-grain rice firm tofu, cubed cooked kidney beans red cabbage and carrot, shredded soy sauce lime juice sesame oil sesame seeds oil"
   ],
   [
    "services.html",

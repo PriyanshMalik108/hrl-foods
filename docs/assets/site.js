@@ -1,7 +1,7 @@
 /* HRL Foods website: plain script, no libraries. Product data comes from assets/data.js (window.HRL). */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const {packs,pages,steps,frames}=window.HRL, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const {packs,pages,steps,frames}=window.HRL, calm=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('calm');
 const by=Object.fromEntries(packs.map(p=>[p.slug,p]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const toast=t=>{let e=$('.toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
@@ -38,7 +38,7 @@ if(fine){$$('.btn').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientR
  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest?.('[data-cursor],.range .card,.picks .card'),was=on;on=!!t&&!e.target.closest('.gui:not(.off)');if(on){c.textContent=t.dataset.cursor||'View';if(!was){cx=x;cy=y}if(!r)r=requestAnimationFrame(mv)}c.classList.toggle('on',on)},{passive:true});
  const tr=$('.trio');if(tr)$('.hero').addEventListener('pointermove',e=>{tr.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));tr.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3))},{passive:true})}
 /* opening curtain, once a visit */
-try{if(!calm&&$('.hero')&&!sessionStorage.getItem('hrl-in')){sessionStorage.setItem('hrl-in','1');const d=document.createElement('div');d.className='curt';d.innerHTML='<img src="img/crown.webp" alt="">';document.body.append(d);setTimeout(()=>d.remove(),2100)}}catch{}
+try{if(!calm&&$('.hero')&&!sessionStorage.getItem('hrl-in')){sessionStorage.setItem('hrl-in','1');const d=document.createElement('div');d.className='curt';document.body.append(d);fetch('img/hrl_logo.svg').then(r=>r.text()).then(t=>d.innerHTML=t);setTimeout(()=>d.remove(),2700)}}catch{}
 
 /* the grain: a rendered image sequence drawn on a canvas */
 const sets={}; // each film is one JSON file: a list of WebP pictures in base64
@@ -64,8 +64,9 @@ const mill=$('.mill');
 if(mill){const s=new Seq($('canvas',mill),{fit:.98}),bs=$$('button',mill),out=$('output',mill);const pick=i=>{bs.forEach((b,k)=>b.classList.toggle('on',k===i));s.set(steps[i]);out.textContent=$('h3',bs[i]).textContent;mill.classList.toggle('done',i===bs.length-1)};pick(0);bs.forEach((b,i)=>b.onclick=()=>{pick(i);if(innerWidth>760)b.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})});
  let q=0;addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const m=innerHeight*.52;let b=0,d=1e9;bs.forEach((e,i)=>{const r=e.getBoundingClientRect(),x=Math.abs((r.top+r.bottom)/2-m);if(x<d){d=x;b=i}});pick(b)})},{passive:true})}
 
-const cr=$('.crown');
-if(cr){const q=new Seq($('canvas',cr),{src:'img/crown-frames.json',n:64,fit:.80,cy:.36,py:.36});let k=0;const on=()=>{k=0;const r=cr.getBoundingClientRect(),h=r.height-innerHeight,p=Math.max(0,Math.min(1,-r.top/h));q.set(p*70);cr.classList.toggle('on',p>.72)};addEventListener('scroll',()=>{if(!k)k=requestAnimationFrame(on)},{passive:true});on()}
+/* logo built from rice grains */
+const mks=$$('.mark');
+if(mks.length&&!calm){const add=s=>new Promise((y,x)=>{const k=document.createElement('script');k.src=s;k.onload=y;k.onerror=x;document.head.append(k)});const near=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;near.disconnect();Promise.all([add('assets/logo-grains.js'),add('assets/logo3d.js')]).then(()=>mks.forEach(m=>{const au=m.classList.contains('auto'),b=au?m:$('.pin',m),q=HRLMark(b,au?{auto:1,fw:.72,fh:.72}:{fw:.84,fh:.57,cy:.38});if(!q)return;m.classList.add('live');if(au){m.onclick=()=>q.replay();return}let k=0;const on=()=>{k=0;const r=m.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.35-r.top)/(r.height-innerHeight*1.05)));q.set(p*1.12);m.classList.toggle('on',p>.8)};addEventListener('scroll',()=>{if(!k)k=requestAnimationFrame(on)},{passive:true});on()})).catch(()=>{})},{rootMargin:'900px'});mks.forEach(m=>near.observe(m))}
 if(!calm)addEventListener('pointermove',e=>{const f=$('.hero .foil,.irhero .foil');if(f)f.style.setProperty('--fx',Math.round(e.clientX/innerWidth*100)+'%')},{passive:true});
 
 /* globe made of rice: 72 rendered views, dragged like a real one */
@@ -110,9 +111,9 @@ if(gm){const c=$('canvas',gm),x=c.getContext('2d'),W=[pic('raw'),pic('steam')],B
 
 /* design a bag */
 const bv=$('#bagsvg');
-if(bv){const g=i=>$('#'+i),E={crown:'M-52 34 -60 -24 -28 4 0 -42 28 4 60 -24 52 34ZM-52 48H52',paddy:'M0 56C-4 10 6 -20 26 -48M4 26C-16 22 -26 8 -26 -8 -8 -4 2 8 5 22M8 2C-10 -6 -16 -20 -12 -36 4 -28 12 -14 11 -2M8 14C28 12 40 0 42 -18 24 -14 12 -4 9 10M18 -26C36 -26 48 -36 52 -50 36 -52 24 -44 20 -32',sun:'M-30 26A32 32 0 1 1 30 26M-62 40H62M0 -26V-52M-34 -14-52 -32M34 -14 52 -32M-40 14H-66M40 14H66',pot:'M-46 -6H46V22C46 40 30 50 0 50S-46 40-46 22ZM-46 6H-62M46 6H62M-16 -20C-24 -32 -8 -38 -16 -52M16 -20C8 -32 24 -38 16 -52'};
- const pat=Array.from({length:14},(_,i)=>`<path d="M${i*24+2} 415l10-9 10 9-10 9z"/>`).join('');g('b-pat').innerHTML=pat;let st=store.get('hrl-bag',{c:'#0a1f7a',d:0,e:'crown'});
- const d=()=>{g('b-c').setAttribute('fill',st.c);g('b-em').innerHTML=`<path d="${E[st.e]}"/>`;const n=g('bg-n').value.trim()||'Your brand';const t=g('b-n');t.textContent=n;t.setAttribute('font-size',Math.min(38,480/Math.max(8,n.length)));g('b-v').textContent=g('bg-v').value;g('b-w').textContent='Net weight '+g('bg-w').value;$$('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.c));$$('#bg-e button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===st.e));store.set('hrl-bag',st)};
+if(bv){const g=i=>$('#'+i),E={hrl:'logo',paddy:'M0 56C-4 10 6 -20 26 -48M4 26C-16 22 -26 8 -26 -8 -8 -4 2 8 5 22M8 2C-10 -6 -16 -20 -12 -36 4 -28 12 -14 11 -2M8 14C28 12 40 0 42 -18 24 -14 12 -4 9 10M18 -26C36 -26 48 -36 52 -50 36 -52 24 -44 20 -32',sun:'M-30 26A32 32 0 1 1 30 26M-62 40H62M0 -26V-52M-34 -14-52 -32M34 -14 52 -32M-40 14H-66M40 14H66',pot:'M-46 -6H46V22C46 40 30 50 0 50S-46 40-46 22ZM-46 6H-62M46 6H62M-16 -20C-24 -32 -8 -38 -16 -52M16 -20C8 -32 24 -38 16 -52'};
+ const pat=Array.from({length:14},(_,i)=>`<path d="M${i*24+2} 415l10-9 10 9-10 9z"/>`).join('');g('b-pat').innerHTML=pat;let st=store.get('hrl-bag',{c:'#0a1f7a',d:0,e:'hrl'});
+ const d=()=>{g('b-c').setAttribute('fill',st.c);if(!E[st.e])st.e='hrl';g('b-em').innerHTML=st.e==='hrl'?'<rect x="-64" y="-62" width="128" height="116" rx="16" fill="#fff" stroke="none"/><image href="img/hrl_logo.svg" x="-52" y="-52" width="104" height="96"/>':`<path d="${E[st.e]}"/>`;const n=g('bg-n').value.trim()||'Your brand';const t=g('b-n');t.textContent=n;t.setAttribute('font-size',Math.min(38,480/Math.max(8,n.length)));g('b-v').textContent=g('bg-v').value;g('b-w').textContent='Net weight '+g('bg-w').value;$$('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.c));$$('#bg-e button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===st.e));store.set('hrl-bag',st)};
  $$('.sw button').forEach(b=>b.onclick=()=>{st.c=b.dataset.c;d()});$$('#bg-e button').forEach(b=>b.onclick=()=>{st.e=b.dataset.e;d()});['bg-n','bg-v','bg-w'].forEach(i=>g(i).oninput=d);d();
  $('.bagbox').onpointermove=e=>{const r=bv.parentElement.getBoundingClientRect();bv.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*46+'deg');bv.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*16+'deg')};
  g('bg-send').onclick=()=>store.set('hrl-plan-text',`Bag idea: "${g('b-n').textContent}", ${g('bg-v').value}, ${g('bg-w').value}, colour ${st.c}, ${st.e} emblem`)}
@@ -169,7 +170,7 @@ if(cp){const CAP=25000;let rows=store.get('hrl-plan',[['premium',5,8],['rozana',
 const ef=$('#enq');
 if(ef){const g=i=>$('#'+i),K=['e-type','e-name','e-org','e-phone','e-email','e-city','e-msg'],dr=store.get('hrl-draft',{});K.forEach(k=>{if(dr[k])g(k).value=dr[k]});
  const packsEl=g('e-packs');const drawP=()=>{packsEl.replaceChildren(...bag.map(s=>{const b=document.createElement('button');b.type='button';b.textContent=by[s].name+'  ×';b.ariaLabel='Remove '+by[s].name;b.onclick=()=>{bag=bag.filter(x=>x!==s);store.set('hrl-list',bag);drawBag();drawP();msg()};return b}));if(!bag.length){const p=document.createElement('p');p.className='soft';p.textContent='No packs added yet. You can add them from any rice page.';packsEl.append(p)}};
- const plan=store.get('hrl-plan-text','');const usePlan=g('e-plan');usePlan.nextElementSibling.textContent=plan.startsWith('Bag')?'Include my bag idea':'Include my container plan';usePlan.closest('label').hidden=!plan;
+ const plan=store.get('hrl-plan-text','');const usePlan=g('e-plan');usePlan.nextElementSibling.textContent=plan.startsWith('Bag')?'Include my bag idea':plan.startsWith('Catering')?'Include my catering plan':'Include my container plan';usePlan.closest('label').hidden=!plan;
  const msg=()=>{const v=k=>g(k).value.trim();const t=[`${v('e-type')} enquiry for HRL Foods`,'',v('e-name')&&'Name: '+v('e-name'),v('e-org')&&'Company: '+v('e-org'),v('e-city')&&'City and country: '+v('e-city'),v('e-phone')&&'Phone: '+v('e-phone'),v('e-email')&&'Email: '+v('e-email'),bag.length&&'Packs: '+bag.map(s=>by[s].name).join(', '),plan&&usePlan.checked&&plan,v('e-msg')&&'\n'+v('e-msg')].filter((x,i)=>x||i===1).join('\n');g('e-out').value=t;g('e-mail').href='mailto:sales.international@hrlfoods.com?subject='+encodeURIComponent(v('e-type')+' enquiry')+'&body='+encodeURIComponent(t);g('e-wa').href='https://wa.me/919871410029?text='+encodeURIComponent(t);store.set('hrl-draft',Object.fromEntries(K.map(k=>[k,g(k).value])))};
  ef.addEventListener('input',e=>{if(e.target.id!=='e-out')msg()});ef.addEventListener('submit',e=>e.preventDefault());g('e-copy').onclick=async()=>{try{await navigator.clipboard.writeText(g('e-out').value);toast('Copied. Paste it into an email or WhatsApp.')}catch{g('e-out').select();toast('Press Ctrl+C to copy')}};drawP();msg()}
 
