@@ -36,13 +36,13 @@ const n=L.n,A=new Float32Array(n*8);let z=7;const rnd=()=>(z=(z*16807)%214748364
 buf(A);[2,3].forEach((k,i)=>{gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,4,gl.FLOAT,false,32,i*16);gl.vertexAttribDivisor(k,1)});
 gl.uniform2f(U.s,L.w,L.h);gl.uniform3fv(U.c,L.c.flatMap(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)));gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
 let W=0,H=0,un=1,p=0,want=0,see=false,mx=0,my=0,mk=0,mw=0,raf=0;
-const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(!W)return;cv.width=W*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height);un=Math.max(L.w/(W*(o.fw||.8)),L.h/(H*(o.fh||.6)));gl.uniform2f(U.v,W*un,H*un);gl.uniform1f(U.oy,(.5-(o.cy||.5))*2);im.style.width=L.w/un+'px';im.style.height=L.h/un+'px'};
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(!W)return;cv.width=W*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height);if(o.text){const free=o.text.offsetTop,r0=20;o.cy=(r0+(free-r0*2)/2)/H;o.fh=Math.max(.15,(free-r0*2)*.9/H);im.style.top=o.cy*100+'%'}un=Math.max(L.w/(W*(o.fw||.8)),L.h/(H*(o.fh||.6)));gl.uniform2f(U.v,W*un,H*un);gl.uniform1f(U.oy,(.5-(o.cy||.5))*2);im.style.width=L.w/un+'px';im.style.height=L.h/un+'px'};
 const draw=now=>{raf=0;if(!see)return;if(o.auto)want=Math.min(1,want+Math.min(.05,(now-(draw.l||now))/4200));draw.l=now;p+=(want-p)*(o.auto?1:.14);if(Math.abs(want-p)<.0004)p=want;mk+=(mw-mk)*.12;
-gl.uniform1f(U.p,p);gl.uniform1f(U.t,now/1000);gl.uniform1f(U.mk,mk);gl.uniform2f(U.m,mx,my);const op=Math.max(0,Math.min(1,(p-.93)/.06))*Math.max(0,1-mk*5);im.style.opacity=op;
+gl.uniform1f(U.p,p);gl.uniform1f(U.t,now/1000);gl.uniform1f(U.mk,mk);gl.uniform2f(U.m,mx,my);const op=Math.max(0,Math.min(1,(p-.93)/.06))*Math.max(0,1-mk*5);im.style.opacity=op;cv.style.opacity=1-Math.max(0,Math.min(1,(op-.55)/.4));
 gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(op<1)gl.drawElementsInstanced(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0,n);
 if(!(p===1&&mk<.004&&mw===0&&op===1))go();else mk=0};
 const go=()=>{if(!raf&&see)raf=requestAnimationFrame(draw)};
 const at=e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left-W/2)*un;my=(e.clientY-r.top-H*(o.cy||.5))*un;mw=p>.97?1:0;go()};
 box.addEventListener('pointermove',at,{passive:true});box.addEventListener('pointerdown',at,{passive:true});['pointerleave','pointercancel'].forEach(k=>box.addEventListener(k,()=>{mw=0;go()}));box.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){mw=0;go()}});
-new ResizeObserver(()=>{size();go()}).observe(cv);new IntersectionObserver(e=>{see=e[0].isIntersecting;go()}).observe(cv);box.classList.add('live');
+const ro=new ResizeObserver(()=>{size();go()});ro.observe(cv);if(o.text)ro.observe(o.text);new IntersectionObserver(e=>{see=e[0].isIntersecting;go()}).observe(cv);box.classList.add('live');
 return{set(v){want=Math.max(0,Math.min(1,v));go()},replay(){want=p=0;draw.l=0;go()}}};

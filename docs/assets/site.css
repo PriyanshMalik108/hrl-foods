@@ -115,7 +115,7 @@ footer{background:#070f3a;color:#c9cfe9;padding-block:64px 30px;font-size:16px}f
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.irb .board{grid-template-columns:repeat(2,minmax(0,1fr))}.seal{width:92px;margin-bottom:16px}.board h3{margin-bottom:4px}.board p{margin-bottom:4px}
 .big li{padding:26px 0}.smap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding-bottom:80px}.smap h4{font:400 26px Marcellus,serif;margin:0 0 10px}.smap a{display:block;padding:6px 0}
 /* logo in rice grains */
-.mark{position:relative;background:radial-gradient(60% 60% at 50% 40%,#fff 0,#f6f1e6 100%)}.mark .pin{position:sticky;top:76px;height:calc(100vh - 76px);max-height:1000px;overflow:hidden}section.mark{height:320vh}
+.mark{position:relative;background:radial-gradient(60% 60% at 50% 40%,#fff 0,#f6f1e6 100%)}.mark .pin{position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px);max-height:1000px;min-height:480px;overflow:hidden}section.mark{height:auto}section.mark.live{height:320vh}
 .mark canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.mark .lg{position:absolute;left:50%;top:38%;translate:-50% -50%;max-width:none;width:min(520px,72vw);pointer-events:none}.mark.live .lg{opacity:0}
 .mark .w{position:relative;height:100%;display:grid;align-items:end;pointer-events:none}.say{padding-bottom:clamp(30px,5vh,60px);text-align:center;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}.say h2{color:var(--royal)}.say p{margin:10px auto 20px;color:var(--soft)}.say .row{justify-content:center}.mark.on .say,.mark:not(.live) .say{opacity:1;transform:none}.mark.on .say a{pointer-events:auto}
 .mark.auto{border-radius:26px;aspect-ratio:5/4;overflow:hidden;cursor:pointer}.mark.auto canvas{height:100%}.mark.auto .lg{top:50%;width:66%}
@@ -123,7 +123,7 @@ footer{background:#070f3a;color:#c9cfe9;padding-block:64px 30px;font-size:16px}f
 .foil{background-size:200% 100%;background-position:var(--fx,0%) 0;transition:background-position .4s}
 footer .g{grid-template-columns:1.4fr repeat(4,1fr)}
 @media(max-width:1080px){.ir{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.side a{flex:none;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px}.side a.on{border-color:var(--gold)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.irhero .w,.tiles,.smap{grid-template-columns:minmax(0,1fr)}.docs li{gap:4px 14px}.docs .tbu,.docs .link{grid-column:2;justify-self:start}.reg li{grid-template-columns:86px minmax(0,1fr)}section.mark{height:260vh}footer .g{grid-template-columns:1fr 1fr}.say h2{font-size:32px}}
+@media(max-width:760px){.irhero .w,.tiles,.smap{grid-template-columns:minmax(0,1fr)}.docs li{gap:4px 14px}.docs .tbu,.docs .link{grid-column:2;justify-self:start}.reg li{grid-template-columns:86px minmax(0,1fr)}section.mark.live{height:260vh}footer .g{grid-template-columns:1fr 1fr}.say h2{font-size:32px}}
 .foil{padding-bottom:.14em;margin-bottom:-.14em}
 
 /* ===== motion layer: everything moves with transform and opacity only ===== */
